@@ -183,7 +183,8 @@ input:focus{border-color:var(--navy2)}
   const C = window.SITE_CONFIG || {};
   const SUBJECTS = [
     { id: 'neuro', title: '신경계 검사와 평가', file: 'content.enc', icon: '🧠', bg: '#e9eafc', desc: '질환을 고르면 영역별 검사·평가와 결과 해석, 퀴즈까지 볼 수 있어요.' },
-    { id: 'anatomy', title: '기능해부학', file: 'anatomy.enc', icon: '💪', bg: '#fdeceb', desc: '관절 움직임을 고르면 애니메이션과 주동·협력·길항근, 기시·정지·작용을 볼 수 있어요.' }
+    { id: 'anatomy', title: '기능해부학', file: 'anatomy.enc', icon: '💪', bg: '#fdeceb', desc: '관절 움직임을 고르면 애니메이션과 주동·협력·길항근, 기시·정지·작용을 볼 수 있어요.' },
+    { id: 'segments', title: '근육분절·피부분절', file: 'segments.enc', icon: '🦴', bg: '#e7f6ef', desc: '척수 분절별 근육분절·피부분절 검사와 핵심 감각점, 퀴즈를 볼 수 있어요.' }
   ];
 
   if (!C.SUPABASE_URL || C.SUPABASE_URL.includes('여기에') || !window.supabase) {
