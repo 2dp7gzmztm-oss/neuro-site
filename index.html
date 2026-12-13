@@ -147,6 +147,29 @@ input:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--blue)}
 .acts button{border-radius:12px;padding:10px 16px}
 .a-ok{background:#3182f6}.a-back{background:#f2f4f6;color:#4e5968}
 .pill.is-admin{background:#e8f3ff;color:#3182f6}
+.top .s{display:none}
+@media(max-width:560px){.top{gap:6px;padding:0 10px}.top .l{display:none}.top .s{display:inline}.top button{padding:8px 10px;font-size:13.5px}.top .title{font-size:16px}}
+.seg{display:inline-flex;background:#e5e8eb;border-radius:14px;padding:4px;margin:0 0 20px}
+.seg button{border:0;background:none;padding:9px 18px;border-radius:10px;font-weight:700;font-size:15px;color:#6b7684}
+.seg button.on{background:#fff;color:#191f28;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cnt{display:inline-block;margin-left:6px;background:#f04452;color:#fff;border-radius:9px;font-size:11.5px;min-width:18px;height:18px;line-height:18px;padding:0 5px;vertical-align:1px}
+.seen{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#6b7684;margin-top:6px;font-weight:600}
+.seen.on{color:#0a8754}
+.seen .dot{width:8px;height:8px;border-radius:50%;background:#c4cad1}
+.seen.on .dot{background:#14b86b;box-shadow:0 0 0 3px #14b86b33}
+.rmsg{white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.6;color:#191f28;margin-top:8px;background:#f9fafb;border-radius:12px;padding:12px 14px}
+.rmeta{font-size:13px;color:#6b7684;margin-top:4px}
+.pill.open{background:#fff5e0;color:#c77700}.pill.done{background:#e5f8ef;color:#0a8754}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+@media(min-width:640px){.modal{align-items:center}}
+.sheet{width:100%;max-width:520px;background:#fff;border-radius:24px;padding:26px 22px 20px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.sheet h3{margin:0 0 6px;font-size:22px;font-weight:800;letter-spacing:-.03em}
+.rp-where{margin:0 0 4px;color:#6b7684;font-size:14px}
+.sheet label{display:block;margin:16px 0 8px}
+.sheet textarea{width:100%;border:0;border-radius:14px;background:#f2f4f6;padding:14px 16px;font-size:16px;line-height:1.55;resize:vertical;min-height:130px;font-family:inherit}
+.sheet textarea:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 2px #3182f6}
+.rp-count{text-align:right;font-size:12.5px;color:#8b95a1;margin-top:6px}
+.rp-acts{display:flex;gap:10px;margin-top:14px}.rp-acts .btn{margin-top:0;flex:1}
 </style>
 </head>
 <body>
@@ -204,8 +227,9 @@ input:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--blue)}
   <header class="top">
     <img src="data:image/png;base64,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" alt="">
     <div class="title" id="top-title">신경계 검사와 평가</div>
-    <button type="button" id="b-subject" hidden>과목 선택</button>
-    <button type="button" id="b-admin" hidden>회원 관리<span class="badge" id="pend-badge" hidden></span></button>
+    <button type="button" id="b-subject" hidden><span class="l">과목 선택</span><span class="s">과목</span></button>
+    <button type="button" id="b-report" hidden><span class="l">오류 신고</span><span class="s">신고</span></button>
+    <button type="button" id="b-admin" hidden><span class="l" id="adm-l">회원 관리</span><span class="s" id="adm-s">관리</span><span class="badge" id="pend-badge" hidden></span></button>
     <button type="button" id="b-logout">로그아웃</button>
   </header>
   <div class="loading" id="loading">자료를 불러오는 중…</div>
@@ -221,15 +245,46 @@ input:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--blue)}
 
   <div class="admin" id="v-admin" hidden>
     <div class="admin-wrap">
-      <h2>회원 관리</h2>
-      <p class="sub">가입 신청을 확인하고 승인하거나 거절하세요. 승인하면 그 사람은 바로 로그인해서 이용할 수 있어요.</p>
-      <div class="filters" id="filters">
-        <button type="button" data-f="pending" class="on">대기</button>
-        <button type="button" data-f="approved">승인됨</button>
-        <button type="button" data-f="rejected">거절됨</button>
-        <button type="button" data-f="all">전체</button>
+      <div class="seg" id="adm-tabs">
+        <button type="button" data-t="members" class="on">회원<span class="cnt" id="cnt-pend" hidden></span></button>
+        <button type="button" data-t="reports">오류 신고<span class="cnt" id="cnt-rep" hidden></span></button>
       </div>
-      <div id="list"></div>
+      <div id="sec-members">
+        <h2>회원 관리</h2>
+        <p class="sub">가입 신청을 승인하거나 거절하세요. 접속 상태는 1분마다 새로 고쳐져요.</p>
+        <div class="filters" id="filters">
+          <button type="button" data-f="pending" class="on">대기</button>
+          <button type="button" data-f="approved">승인됨</button>
+          <button type="button" data-f="rejected">거절됨</button>
+          <button type="button" data-f="all">전체</button>
+        </div>
+        <div id="list"></div>
+      </div>
+      <div id="sec-reports" hidden>
+        <h2>오류 신고</h2>
+        <p class="sub">회원이 보낸 오류 신고예요. 고친 뒤 <b>처리 완료</b>를 누르면 목록에서 정리돼요.</p>
+        <div class="filters" id="rfilters">
+          <button type="button" data-r="open" class="on">미처리</button>
+          <button type="button" data-r="done">처리됨</button>
+          <button type="button" data-r="all">전체</button>
+        </div>
+        <div id="rlist"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="v-report" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rp-title">
+      <h3 id="rp-title">오류 신고</h3>
+      <p class="rp-where" id="rp-where"></p>
+      <label for="rp-msg">어떤 점이 잘못됐나요?</label>
+      <textarea id="rp-msg" maxlength="2000" rows="6" placeholder="예: 버그균형척도(BBS) 설명에서 점수 범위가 틀렸어요. 0~56점이 맞아요."></textarea>
+      <div class="rp-count"><span id="rp-n">0</span>/2000</div>
+      <div id="rp-msgbox" class="msg" hidden></div>
+      <div class="rp-acts">
+        <button type="button" class="btn ghost" id="rp-cancel">취소</button>
+        <button type="button" class="btn" id="rp-send">보내기</button>
+      </div>
     </div>
   </div>
 </section>
@@ -356,7 +411,9 @@ input:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--blue)}
   function openApp(){
     show('v-app');
     $('b-admin').hidden = !profile.is_admin;
+    $('b-report').hidden = false;
     if (profile.is_admin) refreshBadge();
+    ping();
     if (cur) loadSubject(cur); else showPick();
   }
   function showPick(){
@@ -383,6 +440,7 @@ input:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--blue)}
     $('v-pick').hidden = true; $('v-admin').hidden = true; resetAdminBtn();
     $('top-title').textContent = sj.title; $('frame').title = sj.title;
     $('b-subject').hidden = false;
+    setTimeout(ping, 0);
     if (urls[sj.id]) { $('frame').src = urls[sj.id]; $('frame').hidden = false; $('loading').hidden = true; return; }
     busy = true;
     $('frame').hidden = true;
@@ -407,7 +465,7 @@ input:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--blue)}
   function closeContent(){
     Object.values(urls).forEach(u => URL.revokeObjectURL(u)); urls = {}; keyObj = null; cur = null;
     $('frame').hidden = true; $('frame').removeAttribute('src');
-    $('v-admin').hidden = true; $('v-pick').hidden = true;
+    $('v-admin').hidden = true; $('v-pick').hidden = true; $('v-report').hidden = true;
   }
 
   async function logout(){ await sb.auth.signOut(); }
@@ -416,12 +474,13 @@ input:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--blue)}
   $('b-recheck').onclick = route;
 
   // ── 회원 관리 (관리자) ──
-  function resetAdminBtn(){ $('b-admin').firstChild.textContent = '회원 관리'; }
+  function setAdminLabel(l, sh){ $('adm-l').textContent = l; $('adm-s').textContent = sh; }
+  function resetAdminBtn(){ setAdminLabel('회원 관리', '관리'); }
   $('b-admin').onclick = () => {
     const open = $('v-admin').hidden;
     $('v-admin').hidden = !open;
-    $('b-admin').firstChild.textContent = open ? (cur ? '자료 보기' : '과목 선택') : '회원 관리';
-    if (open) loadList();
+    if (open) setAdminLabel(cur ? '자료 보기' : '과목 선택', cur ? '자료' : '과목'); else resetAdminBtn();
+    if (open) { refreshBadge(); tab === 'members' ? loadList() : loadReports(); }
   };
   $('filters').onclick = e => {
     const f = e.target.dataset && e.target.dataset.f; if (!f) return;
@@ -430,15 +489,110 @@ input:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--blue)}
     loadList();
   };
   async function refreshBadge(){
-    const { count } = await sb.from('profiles').select('id', { count: 'exact', head: true }).eq('status', 'pending');
-    $('pend-badge').hidden = !count; $('pend-badge').textContent = count || '';
+    const [p, r] = await Promise.all([
+      sb.from('profiles').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+      sb.from('reports').select('id', { count: 'exact', head: true }).eq('status', 'open')
+    ]);
+    const pc = p.count || 0, rc = r.count || 0;
+    $('pend-badge').hidden = !(pc + rc); $('pend-badge').textContent = (pc + rc) || '';
+    $('cnt-pend').hidden = !pc; $('cnt-pend').textContent = pc || '';
+    $('cnt-rep').hidden = !rc; $('cnt-rep').textContent = rc || '';
   }
+  let tab = 'members', rfilter = 'open';
+  $('adm-tabs').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    tab = b.dataset.t;
+    [...$('adm-tabs').children].forEach(x => x.classList.toggle('on', x === b));
+    $('sec-members').hidden = tab !== 'members'; $('sec-reports').hidden = tab !== 'reports';
+    tab === 'members' ? loadList() : loadReports();
+  };
+  $('rfilters').onclick = e => {
+    const f = e.target.dataset && e.target.dataset.r; if (!f) return;
+    rfilter = f;
+    [...$('rfilters').children].forEach(b => b.classList.toggle('on', b.dataset.r === f));
+    loadReports();
+  };
+  function seenInfo(p){
+    if (!p.last_seen) return { on: false, text: '접속 기록 없음' };
+    const m = Math.floor((Date.now() - new Date(p.last_seen).getTime()) / 60000);
+    const where = p.last_subject ? ' · ' + p.last_subject : '';
+    if (m < 2) return { on: true, text: '지금 접속 중' + where };
+    if (m < 60) return { on: false, text: m + '분 전 접속' + where };
+    if (m < 1440) return { on: false, text: Math.floor(m / 60) + '시간 전 접속' + where };
+    return { on: false, text: Math.floor(m / 1440) + '일 전 접속' + where };
+  }
+  async function loadReports(){
+    const list = $('rlist'); list.innerHTML = ''; list.appendChild(el('div', 'empty', '불러오는 중…'));
+    let q = sb.from('reports').select('*').order('created_at', { ascending: false });
+    if (rfilter !== 'all') q = q.eq('status', rfilter);
+    const { data, error } = await q;
+    list.innerHTML = '';
+    if (error) { list.appendChild(el('div', 'empty', '불러오지 못했어요: ' + error.message)); return; }
+    if (!data.length) { list.appendChild(el('div', 'empty', rfilter === 'open' ? '처리할 오류 신고가 없어요.' : '해당하는 신고가 없어요.')); return; }
+    data.forEach(r => {
+      const row = el('div', 'row'), who = el('div', 'who');
+      const nm = el('div', 'name', r.name || '(이름 없음)');
+      nm.appendChild(el('span', 'pill ' + r.status, r.status === 'open' ? '미처리' : '처리됨'));
+      who.appendChild(nm);
+      who.appendChild(el('div', 'rmeta', [r.subject, r.location].filter(Boolean).join(' · ') + ' · ' + new Date(r.created_at).toLocaleString('ko-KR')));
+      who.appendChild(el('div', 'rmsg', r.message));
+      row.appendChild(who);
+      const acts = el('div', 'acts');
+      const b = el('button', r.status === 'open' ? 'a-ok' : 'a-back', r.status === 'open' ? '처리 완료' : '다시 열기'); b.type = 'button';
+      b.onclick = async () => {
+        b.disabled = true;
+        const { error } = await sb.from('reports').update({ status: r.status === 'open' ? 'done' : 'open' }).eq('id', r.id);
+        if (error) { list.prepend(el('div', 'msg err', '바꾸지 못했어요: ' + error.message)); b.disabled = false; return; }
+        loadReports(); refreshBadge();
+      };
+      acts.appendChild(b); row.appendChild(acts);
+      list.appendChild(row);
+    });
+  }
+
+  // ── 접속 기록 (1분마다) ──
+  function ping(){
+    if (!profile || profile.status !== 'approved' || document.visibilityState !== 'visible') return;
+    sb.rpc('touch_presence', { p_subject: cur ? cur.title : '과목 선택' }).then(() => {}, () => {});
+  }
+  setInterval(() => {
+    ping();
+    if (profile && profile.is_admin && !$('v-admin').hidden && !$('v-app').hidden) {
+      refreshBadge(); if (tab === 'members') loadList(true);
+    }
+  }, 60000);
+  document.addEventListener('visibilitychange', ping);
+
+  // ── 오류 신고 ──
+  function frameHash(){ try { return $('frame').hidden ? '' : ($('frame').contentWindow.location.hash || ''); } catch (e) { return ''; } }
+  $('b-report').onclick = () => {
+    const where = (cur ? cur.title : '과목 선택') + (frameHash() ? ' · ' + frameHash() : '');
+    $('rp-where').textContent = '위치: ' + where;
+    $('rp-msg').value = ''; $('rp-n').textContent = '0'; $('rp-msgbox').hidden = true; $('rp-send').disabled = false;
+    $('v-report').hidden = false; setTimeout(() => $('rp-msg').focus(), 50);
+  };
+  $('rp-msg').oninput = () => { $('rp-n').textContent = $('rp-msg').value.length; };
+  const closeReport = () => { $('v-report').hidden = true; };
+  $('rp-cancel').onclick = closeReport;
+  $('v-report').onclick = e => { if (e.target === $('v-report')) closeReport(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('v-report').hidden) closeReport(); });
+  $('rp-send').onclick = async () => {
+    const message = $('rp-msg').value.trim(), box = $('rp-msgbox');
+    if (!message) { box.className = 'msg err'; box.textContent = '내용을 적어 주세요.'; box.hidden = false; return; }
+    $('rp-send').disabled = true;
+    const { error } = await sb.from('reports').insert({ subject: cur ? cur.title : '과목 선택', location: frameHash(), message });
+    if (error) { box.className = 'msg err'; box.textContent = '보내지 못했어요: ' + error.message; box.hidden = false; $('rp-send').disabled = false; return; }
+    box.className = 'msg ok'; box.textContent = '고마워요! 신고가 접수됐어요.'; box.hidden = false;
+    if (profile.is_admin) refreshBadge();
+    setTimeout(closeReport, 1200);
+  };
   const LABEL = { pending: '대기', approved: '승인됨', rejected: '거절됨' };
   function el(tag, cls, text){ const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 
-  async function loadList(){
-    const list = $('list'); list.innerHTML = ''; list.appendChild(el('div', 'empty', '불러오는 중…'));
-    let q = sb.from('profiles').select('*').order('created_at', { ascending: false });
+  async function loadList(quiet){
+    const list = $('list'); if (!quiet) { list.innerHTML = ''; list.appendChild(el('div', 'empty', '불러오는 중…')); }
+    let q = sb.from('profiles').select('*');
+    q = filter === 'approved' ? q.order('last_seen', { ascending: false, nullsFirst: false }) : q.order('created_at', { ascending: false });
     if (filter !== 'all') q = q.eq('status', filter);
     const { data, error } = await q;
     list.innerHTML = '';
@@ -453,6 +607,7 @@ input:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--blue)}
       who.appendChild(el('div', 'email', p.email || ''));
       if (p.memo) who.appendChild(el('div', 'memo', p.memo));
       who.appendChild(el('div', 'date', '가입 ' + new Date(p.created_at).toLocaleString('ko-KR')));
+      if (p.status === 'approved') { const si = seenInfo(p); const sn = el('div', 'seen' + (si.on ? ' on' : '')); sn.appendChild(el('span', 'dot')); sn.appendChild(document.createTextNode(si.text)); who.appendChild(sn); }
       row.appendChild(who);
       if (p.id !== me.id) {
         const acts = el('div', 'acts');
